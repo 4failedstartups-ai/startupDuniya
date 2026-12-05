@@ -9,6 +9,7 @@
   const bar = root.querySelector(".space-bar i"), count = root.querySelector(".space-count");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const small = innerWidth < 720 || matchMedia("(pointer: coarse)").matches;
+  const BLOOM = false;   /* bloom was washing the whole canvas white; keep it off */
 
   /* split the title into letters; "Duniya" gets the accent colour */
   const word = String((window.SITE && SITE.logoText) || title.textContent).trim(), dAt = word.search(/Duniya$/);
@@ -44,7 +45,7 @@
   (async () => {
     const THREE = await import("three");
     let composer = null;
-    if (!small) {
+    if (!small && BLOOM) {
       const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }] = await Promise.all([
         import("three/addons/postprocessing/EffectComposer.js"),
         import("three/addons/postprocessing/RenderPass.js"),
@@ -84,19 +85,19 @@
       g.setAttribute("size", new THREE.BufferAttribute(size, 1));
       const m = new THREE.ShaderMaterial({
         uniforms: { time: { value: 0 }, depth: { value: i } },
-        vertexShader: `attribute float size; attribute vec3 color; varying vec3 vColor; uniform float time; uniform float depth;
+        vertexShader: `attribute float size; attribute vec3 color; varying vec3 vColor; varying float vNear; uniform float time; uniform float depth;
           void main(){ vColor=color; vec3 p=position; float a=time*0.05*(1.0-depth*0.3);
             mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a)); p.xy=r*p.xy;
-            vec4 mv=modelViewMatrix*vec4(p,1.0); gl_PointSize=clamp(size*(300.0/-mv.z),0.0,12.0); gl_Position=projectionMatrix*mv; }`,
-        fragmentShader: `varying vec3 vColor; void main(){ float d=length(gl_PointCoord-vec2(0.5)); if(d>0.5) discard;
-          gl_FragColor=vec4(vColor,1.0-smoothstep(0.0,0.5,d)); }`,
+            vec4 mv=modelViewMatrix*vec4(p,1.0); gl_PointSize=clamp(size*(300.0/-mv.z),0.0,8.0); vNear=smoothstep(8.0,90.0,-mv.z); gl_Position=projectionMatrix*mv; }`,
+        fragmentShader: `varying vec3 vColor; varying float vNear; void main(){ float d=length(gl_PointCoord-vec2(0.5)); if(d>0.5) discard;
+          gl_FragColor=vec4(vColor*0.85,(1.0-smoothstep(0.0,0.5,d))*vNear); }`,
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
       const p = new THREE.Points(g, m); scene.add(p); stars.push(p);
     }
 
     /* nebula: orange to violet, the logo colour into the site's violet */
     const nebula = new THREE.Mesh(new THREE.PlaneGeometry(8000, 4000, small ? 40 : 100, small ? 40 : 100), new THREE.ShaderMaterial({
-      uniforms: { time: { value: 0 }, color1: { value: new THREE.Color(0xff6b1a) }, color2: { value: new THREE.Color(0x7c4dff) }, opacity: { value: 0.3 } },
+      uniforms: { time: { value: 0 }, color1: { value: new THREE.Color(0xff6b1a) }, color2: { value: new THREE.Color(0x7c4dff) }, opacity: { value: 0.16 } },
       vertexShader: `varying vec2 vUv; varying float vE; uniform float time;
         void main(){ vUv=uv; vec3 p=position; float e=sin(p.x*0.01+time)*cos(p.y*0.01+time)*20.0; p.z+=e; vE=e;
           gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
@@ -115,15 +116,7 @@
       m.position.z = z; m.userData = { o, idx }; scene.add(m); return m;
     });
 
-    /* warm rim glow around the scene */
-    scene.add(new THREE.Mesh(new THREE.SphereGeometry(600, 32, 32), new THREE.ShaderMaterial({
-      uniforms: { time: { value: 0 } },
-      vertexShader: `varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
-      fragmentShader: `varying vec3 vN; uniform float time; void main(){ float i=pow(0.7-dot(vN,vec3(0.0,0.0,1.0)),2.0);
-        vec3 a=vec3(1.0,0.5,0.25)*i*(sin(time*2.0)*0.1+0.9); gl_FragColor=vec4(a,i*0.25); }`,
-      side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true })));
-
-    const camA = { x: 0, y: 30, z: 300 }, camB = { x: 0, y: 50, z: -420 }, cur = { ...camA };
+    const camA = { x: 0, y: 30, z: 300 }, camB = { x: 0, y: 50, z: -260 }, cur = { ...camA };
     const resize = () => {
       camera.aspect = W() / H(); camera.updateProjectionMatrix();
       renderer.setSize(W(), H(), false); if (comp) comp.setSize(W(), H());

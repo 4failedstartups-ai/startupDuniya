@@ -46,7 +46,7 @@
   }
   /* plain-text hooks for any page: data-cms="key", data-cms-href="key", data-cms-show="key" (value no = hide) */
   function text() {
-    document.querySelectorAll("[data-cms]").forEach((el) => { const x = cms.s[el.dataset.cms]; if (x) el.textContent = x; });
+    document.querySelectorAll("[data-cms]").forEach((el) => { const x = cms.s[el.dataset.cms]; if (x) { el.textContent = x; el.removeAttribute("hidden"); } });
     document.querySelectorAll("[data-cms-href]").forEach((el) => { const x = cms.s[el.dataset.cmsHref]; if (x && okLink(x)) el.setAttribute("href", x); });
     document.querySelectorAll("[data-cms-show]").forEach((el) => { const x = cms.s[el.dataset.cmsShow]; if (x) el.style.display = NO.test(x) ? "none" : ""; });
   }

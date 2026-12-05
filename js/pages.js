@@ -4,6 +4,7 @@
   const KEYS = Object.keys(D);
   const fmtDate = (d) => { const t = new Date(d); return isNaN(t) ? { day: "", mon: "", full: d || "" } : { day: t.getDate(), mon: t.toLocaleString("en-IN", { month: "short" }), full: t.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) }; };
   const param = (k) => new URLSearchParams(location.search).get(k) || "";
+  const cmsText = () => { if (window.CMS && CMS.text) CMS.text(); };   /* apply sheet text to hooks in freshly rendered markup */
   const hay = (r) => Object.values(r).join(" ").toLowerCase();
 
   /* ---------- shared bits ---------- */
@@ -284,6 +285,7 @@
       document.documentElement.style.setProperty("--dir", D[t].color); document.documentElement.style.setProperty("--dir-on", U.on(D[t].color));
       tabsEl.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.k === t));
       $("#dtitle").textContent = D[t].label; $("#dblurb").textContent = D[t].blurb;
+      $("#dtitle").dataset.cms = "directory." + t + "_title"; $("#dblurb").dataset.cms = "directory." + t + "_lead"; cmsText();
       grid.innerHTML = '<p class="empty">Loading…</p>';
       rows = (await Data.load(t)).rows;
       const fl = SPEC[t].filters;
@@ -337,16 +339,19 @@
     { id: "researchers", t: "For researchers & students", c: "#7c4dff", p: "Fresh, structured data on startups and funding.", items: ["Up-to-date directory data", "Trend articles in the blog", "Prepare for placements and interviews", "Ask for custom datasets"], link: ["vcs", "Explore VCs"] }
   ];
   function solutions() {
+    const K = (s, n) => `data-cms="solutions.${s.id}_${n}"`;
     $("#sol").innerHTML = SOLUTIONS.map((s) => `<section id="${s.id}" style="padding:36px 0"><div class="card" style="--c:${s.c};background:${s.c};color:${U.on(s.c)};padding:clamp(24px,4vw,56px)">
-      <div class="grid g2" style="align-items:center"><div><h2>${s.t}</h2><p class="lead" style="margin:12px 0 22px;color:inherit">${s.p}</p>
-      <a class="btn btn-solid" href="directory.html?type=${s.link[0]}">${s.link[1]} ${svg("arrow")}</a></div>
+      <div class="grid g2" style="align-items:center"><div><h2 ${K(s, "title")}>${s.t}</h2><p class="lead" ${K(s, "text")} style="margin:12px 0 22px;color:inherit">${s.p}</p>
+      <a class="btn btn-solid" href="directory.html?type=${s.link[0]}"><span ${K(s, "btn")}>${s.link[1]}</span> ${svg("arrow")}</a></div>
       <ul style="list-style:none;padding:0;display:grid;gap:12px">${s.items.map((i) => `<li style="display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);padding:16px 18px"><span style="width:12px;height:12px;background:${s.c};flex:none"></span>${i}</li>`).join("")}</ul></div></div></section>`).join("");
+    cmsText();
   }
 
   /* =============================== BLOG / FAQ / ABOUT =============================== */
   async function blog() {
     const rows = (await Data.load("blog")).rows.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-    $("#blog").innerHTML = rows.length ? rows.map(blogCard).join("") : '<p class="empty">No articles yet.</p>';
+    $("#blog").innerHTML = rows.length ? rows.map(blogCard).join("") : '<p class="empty" data-cms="blog.empty">No articles yet.</p>';
+    cmsText();
   }
   async function faq() {
     const rows = (await Data.load("faq")).rows;
@@ -357,7 +362,8 @@
     $("#team").innerHTML = rows.map((r, i) => `<div class="card" style="--c:${col[i % 6]}">${avatar(r, col[i % 6])}<h3>${esc(r.name)}</h3><b>${esc(r.role || "")}</b><p>${esc(r.bio || "")}</p>${U.link(r.linkedin) ? `<a class="link-arrow" href="${esc(U.link(r.linkedin))}" target="_blank" rel="noopener">${svg("linkedin")} LinkedIn</a>` : ""}</div>`).join("");
   }
   function contact() {
-    const f = $("#cform"), msg = $("#cmsg"), btn = $("#cbtn"), t0 = Date.now();
+    cmsText();
+    const f = $("#cform"), msg = $("#cmsg"), btn = $("#cbtn"), t0 = Date.now(), label = btn.textContent;
     const connected = S.submitUrl && !/^PASTE_/i.test(S.submitUrl);
     if (!connected) { $("#cnotice").hidden = false; btn.disabled = true; }
     f.addEventListener("submit", async (e) => {
@@ -370,7 +376,7 @@
           body: JSON.stringify({ kind: "contact", name: f.elements.name.value.trim(), email: f.elements.email.value.trim(), message: f.elements.message.value.trim(), elapsed_ms: Date.now() - t0 }) });
         f.reset(); msg.className = "smsg ok"; msg.textContent = "Thanks, your message is on its way. We'll reply by email.";
       } catch (err) { msg.className = "smsg err"; msg.textContent = "Could not send. Check your internet connection or email us instead."; }
-      btn.disabled = false; btn.textContent = "Send message";
+      btn.disabled = false; btn.textContent = label;
     });
   }
   function legal() {
@@ -380,7 +386,8 @@
 
   /* =============================== ADD STARTUP (form built into the site) =============================== */
   function addstartup() {
-    const f = $("#sform"), msg = $("#smsg"), btn = $("#sbtn"), t0 = Date.now();
+    cmsText();
+    const f = $("#sform"), msg = $("#smsg"), btn = $("#sbtn"), t0 = Date.now(), label = btn.textContent;
     const connected = S.submitUrl && !/^PASTE_/i.test(S.submitUrl);
     if (!connected) {
       $("#snotice").hidden = false;
@@ -422,7 +429,7 @@
         f.hidden = true; $("#sdone").hidden = false; window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
         msg.className = "smsg err"; msg.textContent = "Could not send. Check your internet connection and try again.";
-        btn.disabled = false; btn.textContent = "Submit startup";
+        btn.disabled = false; btn.textContent = label;
       }
     });
   }
@@ -431,7 +438,7 @@
   async function compare() {
     const wrap = $("#cmp"), MAX = Compare.MAX;
     const t = D[param("t")] ? param("t") : Compare.type(), sp = SPEC[t];
-    $("#ctitle").textContent = "Compare " + D[t].label;
+    $("#ctitle").textContent = "Compare " + D[t].label; cmsText();
     const fromUrl = new URLSearchParams(location.search).getAll("n").slice(0, MAX);
     const names = fromUrl.length ? fromUrl : (Compare.type() === t ? Compare.get() : []);
     const all = (await Data.load(t)).rows, fall = t === "startups" ? (await Data.load("founders")).rows : [];
@@ -439,9 +446,10 @@
     const back = "compare.html?t=" + t;
 
     if (picked.length < 2) {
-      wrap.innerHTML = `<div class="empty-state"><h2>Pick at least two to compare</h2>
+      wrap.innerHTML = `<div class="empty-state"><h2 data-cms="compare.empty_title">Pick at least two to compare</h2>
         <p>${picked.length ? "You have 1 selected." : "Nothing selected yet."} Tick “Compare” on any card in ${esc(D[t].label)} (up to ${MAX}), then come back here.</p>
         <a class="btn btn-solid" href="directory.html?type=${t}">Browse ${esc(D[t].label)}</a></div>`;
+      cmsText();
       return;
     }
     const chips = (r, f) => Data.facetValues(r, f).map((v) => facetChip(t, f, v)).join("") || "–";
