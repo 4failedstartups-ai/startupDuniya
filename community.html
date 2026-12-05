@@ -3,17 +3,184 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Community</title>
-<meta name="description" content="A free community for founders, investors and industry leaders: share ideas, post events, and meet on Google Meet.">
+<meta name="description" content="A free, email-verified community for India's founders, investors and industry leaders: share ideas, post events, meet on Google Meet and play together.">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=roundo@400,500,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/community.css">
 </head>
 <body data-page="community">
 <main>
-  <div class="page-hero wrap"><h1>Community</h1>
-    <p class="lead">Founders, investors and industry leaders in one room. Share ideas, post events, and meet on Google Meet.</p></div>
-  <section style="padding-top:12px"><div class="wrap" id="app"><p class="cm-note">Loading…</p></div></section>
+
+  <!-- ============ 1. THE STORY: a pinned, scroll-driven film that explains why the community exists ============ -->
+  <section class="cx-story" id="story" data-cms-show="community.show_story" aria-label="Why we are building the community">
+    <div class="cx-pin">
+      <canvas class="cx-canvas" aria-hidden="true"></canvas>
+      <div class="cx-veil" aria-hidden="true"></div>
+
+      <ol class="cx-rail" aria-hidden="true">
+        <li class="on"><b>01</b><span>The problem</span></li>
+        <li><b>02</b><span>The insight</span></li>
+        <li><b>03</b><span>The room</span></li>
+        <li><b>04</b><span>The talk</span></li>
+        <li><b>05</b><span>The meeting</span></li>
+        <li><b>06</b><span>The promise</span></li>
+      </ol>
+
+      <div class="cx-chapters">
+        <article class="cx-ch on" data-c="0">
+          <p class="cx-eyebrow"><i></i><span data-cms="community.hero_kicker">The StartupDuniya Community</span></p>
+          <h1 class="cx-h" data-cms="community.hero_line1">Founding is lonely.</h1>
+          <p class="cx-p">Lakhs of founders across India are solving the same problems, a few streets apart, without ever meeting. Good ideas die for want of one conversation.</p>
+        </article>
+        <article class="cx-ch" data-c="1">
+          <p class="cx-eyebrow"><i></i><span>02 · The insight</span></p>
+          <h2 class="cx-h" data-cms="community.hero_line2">The right person is one intro away.</h2>
+          <p class="cx-p">The investor who gets your market. The founder who already made your mistake. The mentor with ten spare minutes. They exist. They are just not connected.</p>
+        </article>
+        <article class="cx-ch" data-c="2">
+          <p class="cx-eyebrow"><i></i><span>03 · The room</span></p>
+          <h2 class="cx-h" data-cms="community.hero_line3">So we are building the room.</h2>
+          <p class="cx-p">One place where founders, angels, VCs, mentors, incubators and policy makers meet. Every member has a real profile and a verified email.</p>
+        </article>
+        <article class="cx-ch" data-c="3">
+          <p class="cx-eyebrow"><i></i><span>04 · The talk</span></p>
+          <h2 class="cx-h">Ask. Share. Celebrate.</h2>
+          <p class="cx-p">Post an idea, ask the hard question, say what you need, announce a win. Every post is a door someone can walk through.</p>
+        </article>
+        <article class="cx-ch" data-c="4">
+          <p class="cx-eyebrow"><i></i><span>05 · The meeting</span></p>
+          <h2 class="cx-h">Meet in one click.</h2>
+          <p class="cx-p">Set a time, drop a Google Meet link, and members add it to their calendar. Office hours, pitch practice, Founder Fridays: you set the table.</p>
+        </article>
+        <article class="cx-ch" data-c="5">
+          <p class="cx-eyebrow"><i></i><span>06 · The promise</span></p>
+          <h2 class="cx-h">Free. Verified. Yours.</h2>
+          <p class="cx-p">Free to join. Every member verifies their email. Your phone number stays private unless you choose to show it.</p>
+          <a class="cx-cta" href="#join">Join the community <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a>
+        </article>
+      </div>
+
+      <!-- visuals that float in beside the words -->
+      <div class="cx-vis" aria-hidden="true">
+        <div class="cx-v" data-c="2">
+          <div class="cx-orbit">
+            <span class="cx-core">You<br>+ everyone</span>
+            <span class="cx-op" style="--a:0deg;--r:var(--or);--c:#ff6b1a"><span class="cx-oi">Founders</span></span>
+            <span class="cx-op" style="--a:51deg;--r:var(--or);--c:#f5a200"><span class="cx-oi">Angels</span></span>
+            <span class="cx-op" style="--a:103deg;--r:var(--or);--c:#7c4dff"><span class="cx-oi">VCs</span></span>
+            <span class="cx-op" style="--a:154deg;--r:var(--or);--c:#00a99d"><span class="cx-oi">Mentors</span></span>
+            <span class="cx-op" style="--a:206deg;--r:var(--or);--c:#2f80ed"><span class="cx-oi">Incubators</span></span>
+            <span class="cx-op" style="--a:257deg;--r:var(--or);--c:#22a559"><span class="cx-oi">Students</span></span>
+            <span class="cx-op" style="--a:309deg;--r:var(--or);--c:#e8486b"><span class="cx-oi">Govt</span></span>
+          </div>
+        </div>
+        <div class="cx-v" data-c="3">
+          <div class="cx-stack">
+            <div class="cx-mock m1" style="--c:#7c4dff"><span class="cx-mk">Idea</span><b>What if UPI-style rails existed for B2B invoices?</b><small>Aarav · Founder · Pune</small></div>
+            <div class="cx-mock m2" style="--c:#f5a200"><span class="cx-mk">Looking for</span><b>Seed-stage lead for a climate SaaS</b><small>Meera · Co-founder · Bengaluru</small></div>
+            <div class="cx-mock m3" style="--c:#22a559"><span class="cx-mk">Win</span><b>We just crossed our first 100 paying clinics</b><small>Kabir · CEO · Hyderabad</small></div>
+          </div>
+        </div>
+        <div class="cx-v" data-c="4">
+          <div class="cx-meet">
+            <div class="cx-meet-top"><span class="cx-date"><b>14</b>FRI</span><div><b>Founder Friday: pitch practice</b><small>6:00 PM IST · Google Meet</small></div></div>
+            <div class="cx-faces"><i style="--c:#ff6b1a">A</i><i style="--c:#7c4dff">M</i><i style="--c:#00a99d">K</i><i style="--c:#f5a200">S</i><i style="--c:#2f80ed">R</i><em>+9 joining</em></div>
+            <span class="cx-mj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3l5-3v10l-5-3v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Join on Google Meet</span>
+          </div>
+        </div>
+        <div class="cx-v" data-c="5">
+          <div class="cx-prom">
+            <div style="--c:#ff6b1a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7.2L12 16.2 5.7 20.5 8 13.3 2 8.9h7.6z"/></svg><b>Free</b><small>No fees. No catch.</small></div>
+            <div style="--c:#2f80ed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5zm-1.2 14.2L7 12.4l1.4-1.4 2.4 2.4 5-5L17.2 10z"/></svg><b>Verified</b><small>Email-checked members.</small></div>
+            <div style="--c:#22a559"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9zM9 7a3 3 0 0 1 6 0v2H9zm3 7a2 2 0 0 1 1 3.7V19h-2v-1.3A2 2 0 0 1 12 14z"/></svg><b>Private</b><small>Phone hidden by default.</small></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="cx-skip" href="#join">Skip the story <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v11.2l-4.6-4.6L5 13l7 7 7-7-1.4-1.4-4.6 4.6V5z"/></svg></a>
+      <div class="cx-hint" aria-hidden="true"><span>Scroll</span><i></i></div>
+      <div class="cx-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. WHO IS IN THE ROOM ============ -->
+  <section class="cx-marq" aria-label="Who is in the community">
+    <div class="cx-track"><div>
+      <span style="--c:#ff6b1a">Founders</span><span style="--c:#f5a200">Angel investors</span><span style="--c:#7c4dff">VCs and funds</span><span style="--c:#00a99d">Mentors</span><span style="--c:#2f80ed">Incubators</span><span style="--c:#22a559">Students</span><span style="--c:#e8486b">Govt and policy</span><span style="--c:#14172e">Service providers</span>
+    </div><div aria-hidden="true">
+      <span style="--c:#ff6b1a">Founders</span><span style="--c:#f5a200">Angel investors</span><span style="--c:#7c4dff">VCs and funds</span><span style="--c:#00a99d">Mentors</span><span style="--c:#2f80ed">Incubators</span><span style="--c:#22a559">Students</span><span style="--c:#e8486b">Govt and policy</span><span style="--c:#14172e">Service providers</span>
+    </div></div>
+  </section>
+
+  <!-- ============ 3. WHAT IS INSIDE ============ -->
+  <section class="cx-sec">
+    <div class="wrap">
+      <div class="cx-head cx-rv"><p class="cx-k">What is inside</p><h2>Everything a founder needs, in one room.</h2></div>
+      <div class="cx-bento">
+        <article class="cx-tile cx-rv t-feed" style="--c:#7c4dff">
+          <div class="cx-art"><div class="a-feed"><span style="--c:#7c4dff"><i></i>Idea</span><span style="--c:#f5a200"><i></i>Looking for</span><span style="--c:#22a559"><i></i>Win</span><span style="--c:#2f80ed"><i></i>Question</span></div></div>
+          <h3>A feed with a point of view</h3><p>Ideas, questions, asks and wins, each tagged so you can find what matters in seconds.</p>
+        </article>
+        <article class="cx-tile cx-rv t-meet" style="--c:#ff6b1a">
+          <div class="cx-art"><div class="a-meet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3l5-3v10l-5-3v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><i></i><i></i><i></i></div></div>
+          <h3>Meet in one click</h3><p>Create a Google Meet, post it, and members join or add it to their calendar.</p>
+        </article>
+        <article class="cx-tile cx-rv t-prof" style="--c:#00a99d">
+          <div class="cx-art"><div class="a-prof"><span>PS</span><b>Priya S. <u>✓</u></b><small>Angel investor · Mumbai</small><em>Fintech</em><em>Seed</em></div></div>
+          <h3>Real people, real profiles</h3><p>Role, company, city and what each member is looking for or can offer.</p>
+        </article>
+        <article class="cx-tile cx-rv t-ask" style="--c:#f5a200">
+          <div class="cx-art"><div class="a-ask"><em>Funding</em><em>Hiring</em><em>Mentorship</em><em>Customers</em><em>Co-founder</em></div></div>
+          <h3>Say what you need</h3><p>Tick what you are looking for and what you can give. Matches find you.</p>
+        </article>
+        <article class="cx-tile cx-rv t-game" style="--c:#2f80ed">
+          <div class="cx-art"><div class="a-game"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <h3>Play to connect</h3><p>Live Connect 4 against another member, and a weekly startup trivia leaderboard.</p>
+        </article>
+        <article class="cx-tile cx-rv t-priv" style="--c:#22a559">
+          <div class="cx-art"><div class="a-priv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9zM9 7a3 3 0 0 1 6 0v2H9z"/></svg><span>+91 ••••• ••••5</span></div></div>
+          <h3>Private by design</h3><p>Only logged-in members can see anything. Your phone stays hidden unless you say so.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. THREE STEPS ============ -->
+  <section class="cx-sec cx-steps-sec">
+    <div class="wrap">
+      <div class="cx-head cx-rv"><p class="cx-k">How it works</p><h2>Three steps. About two minutes.</h2></div>
+      <ol class="cx-steps">
+        <li class="cx-rv"><b>1</b><h3>Make your profile</h3><p>Name, role, company and what you are looking for. Sign up with email or Google.</p></li>
+        <li class="cx-rv"><b>2</b><h3>Verify your email</h3><p>One click on the link we send you and you are in. No waiting for approval.</p></li>
+        <li class="cx-rv"><b>3</b><h3>Say hello</h3><p>Post an idea, join a meeting, or challenge someone to a game of Connect 4.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 5. THE APP (sign up, or the live community) ============ -->
+  <section class="cx-join" id="join">
+    <div class="wrap">
+      <div class="cx-head cx-rv"><p class="cx-k">Your seat</p><h2 data-cms="community.join_title">Step inside.</h2><p data-cms="community.join_sub">Free to join. Members only inside, so conversations stay useful.</p></div>
+      <div id="app" class="cx-app"><div class="cx-sk-block"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 6. FAQ ============ -->
+  <section class="cx-sec">
+    <div class="wrap cx-faqw">
+      <div class="cx-head"><p class="cx-k">Questions</p><h2 data-cms="community.faq_title">Good to know.</h2></div>
+      <div class="cx-faq">
+        <details><summary>Who can join?</summary><p>Founders, co-founders, angels, VCs, mentors, incubators, government and policy people, service providers and students. Anyone serious about the Indian startup world.</p></details>
+        <details><summary>Is it really free?</summary><p>Yes. Joining, posting, meeting and playing are free.</p></details>
+        <details><summary>Who can see my profile and my phone number?</summary><p>Only logged-in members can see profiles and posts. Your phone number is private unless you switch on "show to members" in your profile.</p></details>
+        <details><summary>How do meetings work?</summary><p>Create a Google Meet at meet.google.com, post the link with a date and time, and members can join in one click or add it to their Google Calendar.</p></details>
+        <details><summary>Can I delete my account?</summary><p>Yes, from your profile page. It removes your profile, posts and comments.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
+
 <script src="js/config.js"></script>
 <script src="js/sample-data.js"></script>
 <script src="js/data.js"></script>
@@ -21,8 +188,10 @@
 <script src="js/compare.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/pages.js"></script>
+<script src="js/community-story.js"></script>
 <script src="js/community-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
+<script src="js/community-games.js"></script>
 <script src="js/community.js"></script>
 </body>
 </html>

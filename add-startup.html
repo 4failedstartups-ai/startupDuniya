@@ -10,14 +10,14 @@
 </head>
 <body data-page="addstartup">
 <main>
-  <div class="page-hero wrap"><h1>Add your startup</h1>
-    <p class="lead">Fill in what you know. We review every entry before it goes live. It is free and takes about five minutes.</p></div>
+  <div class="page-hero wrap"><h1 data-cms="add.h1">Add your startup</h1>
+    <p class="lead" data-cms="add.lead">Fill in what you know. We review every entry before it goes live. It is free and takes about five minutes.</p></div>
   <section style="padding-top:12px"><div class="wrap">
     <div class="notice" id="snotice" hidden>This form is not connected to a Google Sheet yet. The site owner needs to paste the Apps Script web app link into <code>submitUrl</code> in <code>js/config.js</code>.</div>
 
     <form class="sform" id="sform" autocomplete="off">
       <div class="panel">
-        <h2>About the startup</h2>
+        <h2 data-cms="add.about_title">About the startup</h2>
         <div class="grid2">
           <label>Startup name *<input name="name" required maxlength="120"></label>
           <label>Website *<input name="website" type="url" required maxlength="200" placeholder="https://"></label>
@@ -41,29 +41,29 @@
       </div>
 
       <div class="panel">
-        <h2>Founders</h2>
-        <p class="sub">Add everyone who founded the company, up to five.</p>
+        <h2 data-cms="add.founders_title">Founders</h2>
+        <p class="sub" data-cms="add.founders_sub">Add everyone who founded the company, up to five.</p>
         <div id="founders-list" style="display:grid;gap:14px"></div>
         <div><button type="button" class="btn btn-sm btn-ghost" id="addf">Add another founder</button></div>
       </div>
 
       <div class="panel">
-        <h2>Your contact</h2>
-        <p class="sub">We use this only to check the details with you. It is never shown on the website.</p>
+        <h2 data-cms="add.contact_title">Your contact</h2>
+        <p class="sub" data-cms="add.contact_sub">We use this only to check the details with you. It is never shown on the website.</p>
         <div class="grid2">
           <label>Your email *<input name="contact_email" type="email" required maxlength="160"></label>
           <label>You are<select name="submitter_role"><option value="">Select</option><option>A founder</option><option>A team member</option><option>An investor</option><option>Someone else</option></select></label>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_site" tabindex="-1" autocomplete="off"></label></div>
         <label class="check"><input type="checkbox" name="consent" required> <span>I confirm this information is accurate and I am allowed to share it for publishing.</span></label>
-        <div><button class="btn btn-solid" type="submit" id="sbtn">Submit startup</button></div>
+        <div><button class="btn btn-solid" type="submit" id="sbtn" data-cms="add.submit_btn">Submit startup</button></div>
         <div class="smsg" id="smsg" role="status"></div>
       </div>
     </form>
 
     <div class="done" id="sdone" hidden>
-      <h2>Thanks, we have it</h2>
-      <p class="lead">We will review your entry and it appears on the site once approved. We may email you if something needs checking.</p>
+      <h2 data-cms="add.done_title">Thanks, we have it</h2>
+      <p class="lead" data-cms="add.done_text">We will review your entry and it appears on the site once approved. We may email you if something needs checking.</p>
       <a class="btn btn-solid" href="directory.html?type=startups">Browse startups</a>
     </div>
   </div></section>
