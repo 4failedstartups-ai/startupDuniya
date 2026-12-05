@@ -4,10 +4,10 @@
 window.SITE = {
 
   /* ---------- 1. BRAND ---------- */
-  name: "StartupHub",                       // <-- your site name
+  name: "StartupDuniya",                       // <-- your site name
   tagline: "Startup informed. Startup smart.",
   description: "Discover startups, angel investors, VCs, incubators, government schemes and banks in one place.",
-  logoText: "StartupHub",                   // text logo (replace with an <img> later if you like)
+  logoText: "StartupDuniya",                   // text logo (replace with an <img> later if you like)
 
   /* ---------- 2. GOOGLE SHEET (your database) ----------
      Paste ONLY the ID from your sheet URL:
