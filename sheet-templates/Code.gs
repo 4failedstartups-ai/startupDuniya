@@ -1,5 +1,5 @@
 /**
- * StartupHub: form inbox, approvals, and automatic blog + event feeds
+ * StartupDuniya: form inbox, approvals, and automatic blog + event feeds
  * ===================================================================
  * WHERE THIS GOES
  *   Open your PRIVATE "Inbox" Google Sheet (the one that is NOT shared publicly)
@@ -83,7 +83,7 @@ const DEFAULT_SETTINGS = {
 /* ================== 1. The website form sends data here ================== */
 
 function doGet() {
-  return out_({ ok: true, message: 'StartupHub form endpoint is live. Submissions must be sent with POST from your website.' });
+  return out_({ ok: true, message: 'StartupDuniya form endpoint is live. Submissions must be sent with POST from your website.' });
 }
 
 function doPost(e) {
@@ -509,7 +509,7 @@ function yes_(v) { return /^(yes|y|true|1)$/i.test(String(v).trim()); }
 function list_(s) { return String(s || '').split(',').map(function (x) { return x.trim().toLowerCase(); }).filter(Boolean); }
 function shorten_(s, n) { s = String(s || ''); return s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; }
 function normUrl_(u) { return String(u).trim().toLowerCase().replace(/[?#].*$/, '').replace(/\/+$/, ''); }
-function toast_(msg) { try { SpreadsheetApp.getActive().toast(msg, 'StartupHub', 8); } catch (e) {} }
+function toast_(msg) { try { SpreadsheetApp.getActive().toast(msg, 'StartupDuniya', 8); } catch (e) {} }
 
 function namesIn_(sh, header) {
   var out = {};
