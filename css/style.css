@@ -358,13 +358,15 @@ html.js [data-r].in{opacity:1;transform:none}
 
 /* ===== v5: SPACE HERO (home only). A dark scene is allowed here; the rest of the site stays white. ===== */
 .space{position:relative;height:260svh;background:#0b0d1c;color:#fff}
-.space-pin{position:sticky;top:var(--head);height:calc(100svh - var(--head));overflow:hidden;background:#0b0d1c radial-gradient(ellipse 70% 55% at 50% 100%,rgba(255,107,26,.28),transparent 70%)}
-.space-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.space-pin{position:sticky;top:var(--head);height:calc(100svh - var(--head));overflow:hidden;background-color:#0b0d1c;background-image:radial-gradient(ellipse 70% 55% at 50% 100%,rgba(255,107,26,.28),transparent 70%);isolation:isolate}
+/* safety net: a dark veil sits between the 3D scene and the words, so the text stays readable even if the scene is bright */
+.space-pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(11,13,28,.78),rgba(11,13,28,.35) 70%,rgba(11,13,28,.15))}
+.space-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;max-height:100%;filter:brightness(.85)}
 .space-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--m);pointer-events:none}
 .space-copy a{pointer-events:auto}
 .space-logo{height:clamp(52px,8vh,84px);width:auto;margin-bottom:14px}
 .space-kicker{font:500 .95rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 6px}
-.space-title{font:600 clamp(2.6rem,11.5vw,9.5rem)/.95 var(--display);letter-spacing:-.05em;margin:0;white-space:nowrap}
+.space-title{font:600 clamp(2.6rem,11.5vw,9.5rem)/.95 var(--display);letter-spacing:-.05em;margin:0;white-space:nowrap;color:#fff;text-shadow:0 2px 30px rgba(11,13,28,.6)}
 .space-title .tc{display:inline-block;opacity:0;transform:translateY(60%)}
 .space-title .tc.d{color:var(--coral)}
 .space.in .space-title .tc{opacity:1;transform:none;transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*55ms + 150ms)}
@@ -374,6 +376,8 @@ html.js [data-r].in{opacity:1;transform:none}
 .space-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:clamp(18px,3.5vh,32px);opacity:0;transform:translateY(14px);transition:opacity .5s .1s,transform .5s .1s;visibility:hidden}
 .space[data-step="2"] .space-actions{opacity:1;transform:none;visibility:visible}
 .btn-light{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.space .btn-light{background:rgba(11,13,28,.55);color:#fff;border-color:#fff}
+.space .btn-color{color:#14172e}
 .btn-light:hover{background:#fff;color:var(--ink)}
 .space-prog{position:absolute;z-index:2;left:0;right:0;bottom:clamp(14px,3vh,28px);display:flex;gap:16px;align-items:center;justify-content:center;font:500 .8rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65)}
 .space-bar{width:min(160px,30vw);height:2px;background:rgba(255,255,255,.2);display:block}
