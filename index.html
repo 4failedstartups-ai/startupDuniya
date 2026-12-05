@@ -13,21 +13,21 @@
 <main>
 
   <!-- SPACE HERO: dark opening chapter. The camera flies forward as you scroll; everything below is the white site. -->
-  <section class="space" id="space" aria-label="Welcome to StartupDuniya">
+  <section class="space" id="space" data-cms-show="show.space" aria-label="Welcome to StartupDuniya">
     <div class="space-pin">
       <canvas class="space-canvas" id="space-canvas" aria-hidden="true"></canvas>
       <div class="space-copy">
         <img class="space-logo" src="img/logo.png" alt="" width="84" height="68">
-        <p class="space-kicker">Startup informed. Startup smart.</p>
+        <p class="space-kicker" data-cms="hero.kicker">Startup informed. Startup smart.</p>
         <p class="space-title" role="heading" aria-level="2">StartupDuniya</p>
         <div class="space-slides">
-          <p class="space-slide on">Where India's founders, investors and ideas meet.</p>
-          <p class="space-slide">Startups, angels, VCs, incubators, govt schemes and banks.</p>
-          <p class="space-slide">All free. All in one search.</p>
+          <p class="space-slide on" data-cms="hero.line1">Where India's founders, investors and ideas meet.</p>
+          <p class="space-slide" data-cms="hero.line2">Startups, angels, VCs, incubators, govt schemes and banks.</p>
+          <p class="space-slide" data-cms="hero.line3">All free. All in one search.</p>
         </div>
         <div class="space-actions">
-          <a class="btn btn-color" style="--c:#ff6b1a" href="directory.html">Explore directories</a>
-          <a class="btn btn-light" href="add-startup.html">Add your startup</a>
+          <a class="btn btn-color" style="--c:#ff6b1a" href="directory.html" data-cms="hero.btn1" data-cms-href="hero.btn1_link">Explore directories</a>
+          <a class="btn btn-light" href="add-startup.html" data-cms="hero.btn2" data-cms-href="hero.btn2_link">Add your startup</a>
         </div>
       </div>
       <div class="space-prog" aria-hidden="true"><span>Scroll</span><span class="space-bar"><i></i></span><span class="space-count">01 / 03</span></div>
@@ -37,10 +37,10 @@
   <!-- HERO: white, one huge line, the live search, and the six directory counts as colour tiles -->
   <section class="hero">
     <div class="wrap">
-      <h1>India's startup world, mapped.</h1>
+      <h1 data-cms="home.h1">India's startup world, mapped.</h1>
       <div class="hero-grid">
         <div>
-          <p class="lead">Free directories of startups, angels, VCs, incubators, government schemes and banks. Search, compare, and click any investor, sector or tag to see everyone linked to it.</p>
+          <p class="lead" data-cms="home.lead">Free directories of startups, angels, VCs, incubators, government schemes and banks. Search, compare, and click any investor, sector or tag to see everyone linked to it.</p>
           <div class="hero-actions">
             <a class="btn btn-solid" href="directory.html">Explore directories</a>
             <a class="btn btn-ghost" href="add-startup.html">Add your startup</a>
@@ -59,9 +59,9 @@
   </section>
 
   <!-- AUDIENCES -->
-  <section>
+  <section data-cms-show="show.audiences">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Built for everyone in the ecosystem</h2><p>Pick the role that fits you and jump straight to what helps most.</p></div></div>
+      <div class="sec-head"><div><h2 data-cms="home.audience_title">Built for everyone in the ecosystem</h2><p data-cms="home.audience_sub">Pick the role that fits you and jump straight to what helps most.</p></div></div>
       <div class="grid g3">
         <a class="card adv" style="--c:#f5a200" href="solutions.html#investors"><h3>Screen startups efficiently</h3><p><b>For investors.</b> Filter by sector, stage and city and see what's new each month.</p></a>
         <a class="card adv" style="--c:#ff6b1a" href="solutions.html#startups"><h3>Reach the right investors</h3><p><b>For startups.</b> Browse angels, VCs and funding agencies that match your stage.</p></a>
@@ -74,38 +74,38 @@
   </section>
 
   <!-- DIRECTORIES: one flat colour band each -->
-  <section class="chapters">
-    <div class="wrap"><div class="sec-head"><div><h2>Six directories, one search</h2><p>Every entry is added by our team or reviewed before it goes live.</p></div></div></div>
+  <section class="chapters" data-cms-show="show.directories">
+    <div class="wrap"><div class="sec-head"><div><h2 data-cms="home.dirs_title">Six directories, one search</h2><p data-cms="home.dirs_sub">Every entry is added by our team or reviewed before it goes live.</p></div></div></div>
     <div id="products"></div>
   </section>
 
   <!-- FEATURED STARTUPS -->
-  <section>
+  <section data-cms-show="show.featured">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Featured startups</h2><p>A few companies worth a look this month.</p></div><a class="link-arrow" href="directory.html?type=startups">See all startups <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></div>
+      <div class="sec-head"><div><h2 data-cms="home.featured_title">Featured startups</h2><p data-cms="home.featured_sub">A few companies worth a look this month.</p></div><a class="link-arrow" href="directory.html?type=startups">See all startups <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></div>
       <div class="grid g3" id="featured"></div>
     </div>
   </section>
 
   <!-- BLOG -->
-  <section class="band">
+  <section class="band" data-cms-show="show.blog">
     <div class="wrap">
-      <div class="sec-head"><div><h2>Latest from the blog</h2><p>Plain-language reading for builders and investors.</p></div><a class="link-arrow" href="blog.html">View all articles <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></div>
+      <div class="sec-head"><div><h2 data-cms="home.blog_title">Latest from the blog</h2><p data-cms="home.blog_sub">Plain-language reading for builders and investors.</p></div><a class="link-arrow" href="blog.html">View all articles <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></div>
       <div class="grid g4" id="blog"></div>
     </div>
   </section>
 
   <!-- PORTFOLIO (every startup in your Startups tab) -->
-  <section style="padding:clamp(56px,7vw,110px) 0">
-    <div class="wrap"><div class="sec-head"><div><h2>Our portfolio</h2><p>Startups listed on StartupDuniya. Click one to see its profile.</p></div></div></div>
+  <section style="padding:clamp(56px,7vw,110px) 0" data-cms-show="show.portfolio">
+    <div class="wrap"><div class="sec-head"><div><h2 data-cms="home.portfolio_title">Our portfolio</h2><p data-cms="home.portfolio_sub">Startups listed on StartupDuniya. Click one to see its profile.</p></div></div></div>
     <div class="marquee" id="clients" aria-label="Startups in our portfolio"></div>
   </section>
 
   <!-- NEWSLETTER (hidden automatically until you add newsletter.action in config.js) -->
-  <section style="padding-top:0" data-nl-wrap>
+  <section style="padding-top:0" data-nl-wrap data-cms-show="show.newsletter">
     <div class="wrap">
       <div class="cta">
-        <div><h2>Stay in the loop, skip the noise</h2><p>Real insights on startups and funding, straight to your inbox.</p></div>
+        <div><h2 data-cms="home.newsletter_title">Stay in the loop, skip the noise</h2><p data-cms="home.newsletter_sub">Real insights on startups and funding, straight to your inbox.</p></div>
         <div><form class="nl" id="nl"><input type="email" name="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn btn-color" style="--c:#ff6b1a">Subscribe</button></form><div class="nl-msg" id="nl-msg" role="status"></div></div>
       </div>
     </div>
@@ -113,15 +113,16 @@
 
   <!-- CLOSING BAND: the word is the button -->
   <a class="bigcta" href="directory.html">
-    <span class="bigcta-note">Browse every directory at no cost, or get your own startup listed.</span>
+    <span class="bigcta-note" data-cms="home.cta_note">Browse every directory at no cost, or get your own startup listed.</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
-    <span class="bigcta-word">Explore</span>
+    <span class="bigcta-word" data-cms="home.cta_word">Explore</span>
   </a>
 
 </main>
 <script src="js/config.js"></script>
 <script src="js/sample-data.js"></script>
 <script src="js/data.js"></script>
+<script src="js/cms.js"></script>
 <script src="js/compare.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/pages.js"></script>
