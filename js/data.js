@@ -125,5 +125,5 @@
   /* Founder rows for one startup (from the Founders tab) */
   const foundersOf = (all, startupName) => all.filter((f) => key(f.startup) === key(startupName));
 
-  window.Data = { load, split, daysAgo, isConfigured, key, FACETS, facetValues, hasFacet, facetUrl, foundersOf };
+  window.Data = { parseCSV, load, split, daysAgo, isConfigured, key, FACETS, facetValues, hasFacet, facetUrl, foundersOf };
 })();

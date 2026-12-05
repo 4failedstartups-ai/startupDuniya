@@ -65,7 +65,7 @@
 
   /* ------------------------------ HEADER ------------------------------ */
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
-  const nav = [
+  const NAV0 = [
     { t: "Directories", mega: true },
     { t: "Solutions", href: "solutions.html" },
     { t: "Community", href: "community.html", hot: true },
@@ -77,9 +77,10 @@
   function header() {
     const mega = Object.entries(D).map(([k, v]) =>
       `<a href="directory.html?type=${k}" style="--c:${v.color}"><i></i><span><b>${esc(v.label)}</b><small>${esc(v.blurb)}</small></span></a>`).join("");
+    const nav = window.CMS && CMS.nav ? CMS.nav : NAV0;
     const links = nav.map((n) => n.mega
       ? `<div class="has-mega"><button class="nav-link" aria-expanded="false" aria-haspopup="true">${n.t}<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="mega">${mega}</div></div>`
-      : `<a class="nav-link${page === n.href ? " on" : ""}${n.hot ? " hot" : ""}" href="${n.href}">${n.t}${n.hot ? '<span class="nav-new">New</span>' : ""}</a>`).join("");
+      : `<a class="nav-link${page === n.href ? " on" : ""}${n.hot ? " hot" : ""}" href="${esc(n.href)}"${/^https?:/.test(n.href) ? ' target="_blank" rel="noopener"' : ""}>${n.t}${n.hot ? '<span class="nav-new">New</span>' : ""}</a>`).join("");
     const addUrl = "add-startup.html";
     return `<header class="site-header" id="top">
       <div class="wrap bar">
@@ -110,7 +111,7 @@
         : `<span class="soc is-empty" title="Add your ${k} link in js/config.js → social.${k}" aria-label="${k} (not set)">${svg(k)}</span>`;
     }).join("");
     const wa = c.whatsapp ? "https://wa.me/" + String(c.whatsapp).replace(/\D/g, "") : "";
-    const col = (title, links) => `<div class="fcol"><h4>${title}</h4><ul>${links.map((l) => `<li><a href="${l[1]}">${l[0]}</a></li>`).join("")}</ul></div>`;
+    const col = (title, links) => `<div class="fcol"><h4>${title}</h4><ul>${links.map((l) => `<li><a href="${esc(l[1])}">${esc(l[0])}</a></li>`).join("")}</ul></div>`;
     const dirLinks = Object.entries(D).map(([k, v]) => [v.label, "directory.html?type=" + k]);
 
     return `<footer class="site-footer"><div class="wrap">
@@ -120,9 +121,7 @@
           <p>${esc(S.description)}</p>
           <div class="socials">${social}</div>
         </div>
-        ${col("Company", [["About", "about.html"], ["Team", "about.html#team-section"], ["FAQ", "faq.html"], ["Add your startup", "add-startup.html"], ["Contact", "contact.html"]])}
-        ${col("Directories", dirLinks)}
-        ${col("Resources", [["Community", "community.html"], ["Blog", "blog.html"], ["Solutions", "solutions.html"], ["Terms", "legal.html#terms"], ["Privacy", "legal.html#privacy"]])}
+        ${footCols(dirLinks).map(([t, l]) => col(esc(t), l)).join("")}
 
         <!-- ============== CONTACT DETAILS: edit in js/config.js → contact { email, phone, whatsapp, address } ============== -->
         <div class="fcol fcontact"><h4>Get in touch</h4><ul>
@@ -139,26 +138,25 @@
   }
 
   /* ------------------------------ BOOT ------------------------------ */
-  [["icon","img/favicon-32.png","image/png"],["apple-touch-icon","img/apple-touch-icon.png",""]].forEach(([r,h,t]) => { if (!document.querySelector('link[rel="'+r+'"]')) { const l = document.createElement("link"); l.rel = r; l.href = h; if (t) l.type = t; document.head.appendChild(l); } });
-    document.title = (document.title && !/^\s*$/.test(document.title) ? document.title + " · " : "") + S.name;
-  document.body.insertAdjacentHTML("afterbegin", header());
-  document.body.insertAdjacentHTML("beforeend", footer());
-
-  const burger = $("#burger"), navEl = $("#nav");
-  burger.addEventListener("click", () => {
-    const open = navEl.classList.toggle("open");
-    burger.setAttribute("aria-expanded", open);
-    document.body.classList.toggle("lock", open);
-  });
-  document.querySelectorAll(".has-mega > button").forEach((b) => b.addEventListener("click", (e) => {
-    const p = b.parentElement; const o = p.classList.toggle("open"); b.setAttribute("aria-expanded", o); e.stopPropagation();
-  }));
+  const FOOT0 = (dl) => [["Company", [["About", "about.html"], ["Team", "about.html#team-section"], ["FAQ", "faq.html"], ["Add your startup", "add-startup.html"], ["Contact", "contact.html"]]], ["Directories", dl], ["Resources", [["Community", "community.html"], ["Blog", "blog.html"], ["Solutions", "solutions.html"], ["Terms", "legal.html#terms"], ["Privacy", "legal.html#privacy"]]]];
+  const footCols = (dl) => (window.CMS && CMS.footer ? CMS.footer : FOOT0(dl));
+  const baseTitle = document.title && !/^\s*$/.test(document.title) ? document.title : "";
+  const onScroll = () => { const h = $(".site-header"); if (h) h.classList.toggle("scrolled", window.scrollY > 8); };
+  function mount() {   /* builds (or rebuilds, when the sheet changes) the header and footer */
+    [["icon", "img/favicon-32.png", "image/png"], ["apple-touch-icon", "img/apple-touch-icon.png", ""]].forEach(([r, h, t]) => { if (!document.querySelector('link[rel="' + r + '"]')) { const l = document.createElement("link"); l.rel = r; l.href = h; if (t) l.type = t; document.head.appendChild(l); } });
+    document.title = (baseTitle ? baseTitle + " · " : "") + S.name;
+    document.querySelectorAll(".site-header,.site-footer").forEach((e) => e.remove());
+    document.body.insertAdjacentHTML("afterbegin", header());
+    document.body.insertAdjacentHTML("beforeend", footer());
+    const burger = $("#burger"), navEl = $("#nav");
+    burger.addEventListener("click", () => { const open = navEl.classList.toggle("open"); burger.setAttribute("aria-expanded", open); document.body.classList.toggle("lock", open); });
+    document.querySelectorAll(".has-mega > button").forEach((b) => b.addEventListener("click", (e) => { const p = b.parentElement; const o = p.classList.toggle("open"); b.setAttribute("aria-expanded", o); e.stopPropagation(); }));
+    onScroll();
+  }
   document.addEventListener("click", () => document.querySelectorAll(".has-mega.open").forEach((p) => p.classList.remove("open")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".has-mega.open").forEach((p) => p.classList.remove("open")); });
-
-  const hdr = $(".site-header");
-  const onScroll = () => hdr.classList.toggle("scrolled", window.scrollY > 8);
-  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.Chrome = { mount }; mount();
 
   /* Notice banner when still on sample data */
   if (!Data.isConfigured()) {
