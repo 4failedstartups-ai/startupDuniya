@@ -182,5 +182,5 @@ window.CXGames = (() => {
     const el = $("#sv"); if (el) { el.textContent = error ? "Could not save the score: " + error.message : "Saved to this week's leaderboard."; el.classList.toggle("bad", !!error); }
   }
 
-  return { mount, stop };
+  return { mount, stop, confetti };
 })();

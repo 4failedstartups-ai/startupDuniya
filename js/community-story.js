@@ -17,7 +17,7 @@
       setTimeout(() => els.forEach((e) => e.classList.add("in")), 5000);
     }
     /* spotlight that follows the pointer on the feature tiles */
-    $$(".cx-tile").forEach((t) => t.addEventListener("pointermove", (e) => { const r = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); }));
+    $$(".cx-tile").forEach((t) => { t.addEventListener("pointermove", (e) => { const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); if (!reduce) { t.style.setProperty("--ry", x * 7 + "deg"); t.style.setProperty("--rx", -y * 7 + "deg"); } }); t.addEventListener("pointerleave", () => { t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); }); });
     /* buttons lean towards the pointer */
     if (!reduce && matchMedia("(hover:hover)").matches) document.addEventListener("pointermove", (e) => {
       const b = e.target.closest && e.target.closest(".cx-cta,.cx-magnet"); if (!b) return;
@@ -101,6 +101,9 @@
       if (d < 130 && d > 0.1) { const k = (1 - d / 130) * 26; x += (dx / d) * k; y += (dy / d) * k; }
       return { x, y, n };
     });
+
+    /* soft light that follows the cursor */
+    if (mouse.x > 0) { const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 170); g.addColorStop(0, "rgba(255,140,70,.22)"); g.addColorStop(1, "rgba(255,140,70,0)"); ctx.fillStyle = g; ctx.fillRect(mouse.x - 170, mouse.y - 170, 340, 340); }
 
     /* links */
     if (link > 0.01) {

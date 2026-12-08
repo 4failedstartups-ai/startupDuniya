@@ -68,7 +68,7 @@
   const NAV0 = [
     { t: "Directories", mega: true },
     { t: "Solutions", href: "solutions.html" },
-    { t: "Community", href: "community.html", hot: true },
+    { t: "Community", href: "community.html" },
     { t: "Blog", href: "blog.html" },
     { t: "About", href: "about.html" },
     { t: "Contact us", href: "contact.html" }
