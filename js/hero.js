@@ -70,7 +70,7 @@
     }
 
     /* stars: three shells that rotate slowly at different speeds */
-    const stars = [], N = small ? 1400 : 4000;
+    const stars = [], N = small ? 1800 : 5500;
     for (let i = 0; i < 3; i++) {
       const g = new THREE.BufferGeometry(), pos = new Float32Array(N * 3), col = new Float32Array(N * 3), size = new Float32Array(N), c = new THREE.Color();
       for (let j = 0; j < N; j++) {
@@ -78,26 +78,26 @@
         pos.set([r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)], j * 3);
         const k = Math.random();
         if (k < 0.7) c.setHSL(0, 0, 0.8 + Math.random() * 0.2); else if (k < 0.9) c.setHSL(0.08, 0.7, 0.75); else c.setHSL(0.72, 0.5, 0.8);
-        col.set([c.r, c.g, c.b], j * 3); size[j] = Math.random() * 2 + 0.5;
+        col.set([c.r, c.g, c.b], j * 3); size[j] = Math.random() * 3.2 + 1.1;
       }
       g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
       g.setAttribute("color", new THREE.BufferAttribute(col, 3));
       g.setAttribute("size", new THREE.BufferAttribute(size, 1));
       const m = new THREE.ShaderMaterial({
         uniforms: { time: { value: 0 }, depth: { value: i } },
-        vertexShader: `attribute float size; attribute vec3 color; varying vec3 vColor; varying float vNear; uniform float time; uniform float depth;
-          void main(){ vColor=color; vec3 p=position; float a=time*0.05*(1.0-depth*0.3);
+        vertexShader: `attribute float size; attribute vec3 color; varying vec3 vColor; varying float vNear; varying float vTw; uniform float time; uniform float depth;
+          void main(){ vColor=color; vTw=0.7+0.3*sin(time*2.2+position.x*0.37+position.y*0.21); vec3 p=position; float a=time*0.05*(1.0-depth*0.3);
             mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a)); p.xy=r*p.xy;
-            vec4 mv=modelViewMatrix*vec4(p,1.0); gl_PointSize=clamp(size*(300.0/-mv.z),0.0,8.0); vNear=smoothstep(8.0,90.0,-mv.z); gl_Position=projectionMatrix*mv; }`,
-        fragmentShader: `varying vec3 vColor; varying float vNear; void main(){ float d=length(gl_PointCoord-vec2(0.5)); if(d>0.5) discard;
-          gl_FragColor=vec4(vColor*0.85,(1.0-smoothstep(0.0,0.5,d))*vNear); }`,
+            vec4 mv=modelViewMatrix*vec4(p,1.0); gl_PointSize=clamp(size*(300.0/-mv.z),0.0,15.0); vNear=smoothstep(8.0,90.0,-mv.z); gl_Position=projectionMatrix*mv; }`,
+        fragmentShader: `varying vec3 vColor; varying float vNear; varying float vTw; void main(){ float d=length(gl_PointCoord-vec2(0.5)); if(d>0.5) discard;
+          float g=pow(1.0-d*2.0,1.6); gl_FragColor=vec4(vColor*(0.6+g*0.6),(0.25+g*0.75)*vNear*vTw); }`,
         transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
       const p = new THREE.Points(g, m); scene.add(p); stars.push(p);
     }
 
     /* nebula: orange to violet, the logo colour into the site's violet */
     const nebula = new THREE.Mesh(new THREE.PlaneGeometry(8000, 4000, small ? 40 : 100, small ? 40 : 100), new THREE.ShaderMaterial({
-      uniforms: { time: { value: 0 }, color1: { value: new THREE.Color(0xff6b1a) }, color2: { value: new THREE.Color(0x7c4dff) }, opacity: { value: 0.16 } },
+      uniforms: { time: { value: 0 }, color1: { value: new THREE.Color(0xff6b1a) }, color2: { value: new THREE.Color(0x7c4dff) }, opacity: { value: 0.45 } },
       vertexShader: `varying vec2 vUv; varying float vE; uniform float time;
         void main(){ vUv=uv; vec3 p=position; float e=sin(p.x*0.01+time)*cos(p.y*0.01+time)*20.0; p.z+=e; vE=e;
           gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0); }`,
@@ -106,6 +106,15 @@
           float a=opacity*(1.0-length(vUv-0.5)*2.0); a*=1.0+vE*0.01; gl_FragColor=vec4(c,max(a,0.0)); }`,
       transparent: true, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
     nebula.position.z = -1050; scene.add(nebula);
+
+    /* warm sunrise glow behind the mountains (additive, but low so it can never white-out) */
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(2600, 1300), new THREE.ShaderMaterial({
+      uniforms: { time: { value: 0 } },
+      vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader: `varying vec2 vUv; uniform float time; void main(){ vec2 p=(vUv-vec2(0.5,0.18))*vec2(1.0,1.7); float d=length(p);
+        float a=smoothstep(0.62,0.0,d)*(0.55+0.08*sin(time*0.8)); vec3 c=mix(vec3(0.49,0.30,1.0),vec3(1.0,0.42,0.1),smoothstep(0.55,0.05,d)); gl_FragColor=vec4(c,a*0.62); }`,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    glow.position.set(0, 60, -620); scene.add(glow);
 
     /* mountain ridges (flat shapes that fade out as the camera passes) */
     const mountains = [[-50, 60, 0x1a1a2e, 1], [-100, 80, 0x16213e, 0.8], [-150, 100, 0x2a1f3d, 0.6], [-200, 120, 0x3a2236, 0.4]].map(([z, h, color, o], idx) => {
@@ -130,7 +139,7 @@
       raf = requestAnimationFrame(loop);
       const t = performance.now() * 0.001;
       stars.forEach((s) => (s.material.uniforms.time.value = t));
-      nebula.material.uniforms.time.value = t * 0.5;
+      nebula.material.uniforms.time.value = t * 0.5; glow.material.uniforms.time.value = t;
       const e = progress * progress * (3 - 2 * progress);           // ease
       for (const k of ["x", "y", "z"]) cur[k] += (camA[k] + (camB[k] - camA[k]) * e - cur[k]) * 0.06;
       camera.position.set(cur.x + Math.sin(t * 0.1) * 2, cur.y + Math.cos(t * 0.15), cur.z);

@@ -64,12 +64,15 @@
   window.U.svg = svg;
 
   /* ------------------------------ HEADER ------------------------------ */
+  /* The blog is switched off for now. To bring it back, add a Settings row: key show.blog_page, value yes */
+  const blogOn = () => /^(yes|y|true|1|on|show)$/i.test((window.CMS && CMS.s && CMS.s["show.blog_page"]) || "");
+  window.BLOG_ON = blogOn;
+  const isBlog = (h) => /(^|\/)blog\.html/i.test(h || "");
   const page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   const NAV0 = [
     { t: "Directories", mega: true },
     { t: "Solutions", href: "solutions.html" },
     { t: "Community", href: "community.html" },
-    { t: "Blog", href: "blog.html" },
     { t: "About", href: "about.html" },
     { t: "Contact us", href: "contact.html" }
   ];
@@ -77,7 +80,7 @@
   function header() {
     const mega = Object.entries(D).map(([k, v]) =>
       `<a href="directory.html?type=${k}" style="--c:${v.color}"><i></i><span><b>${esc(v.label)}</b><small>${esc(v.blurb)}</small></span></a>`).join("");
-    const nav = window.CMS && CMS.nav ? CMS.nav : NAV0;
+    const nav = (window.CMS && CMS.nav ? CMS.nav : NAV0).filter((n) => blogOn() || !isBlog(n.href));
     const links = nav.map((n) => n.mega
       ? `<div class="has-mega"><button class="nav-link" aria-expanded="false" aria-haspopup="true">${n.t}<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="mega">${mega}</div></div>`
       : `<a class="nav-link${page === n.href ? " on" : ""}${n.hot ? " hot" : ""}" href="${esc(n.href)}"${/^https?:/.test(n.href) ? ' target="_blank" rel="noopener"' : ""}>${n.t}${n.hot ? '<span class="nav-new">New</span>' : ""}</a>`).join("");
@@ -138,8 +141,8 @@
   }
 
   /* ------------------------------ BOOT ------------------------------ */
-  const FOOT0 = (dl) => [["Company", [["About", "about.html"], ["Team", "about.html#team-section"], ["FAQ", "faq.html"], ["Add your startup", "add-startup.html"], ["Contact", "contact.html"]]], ["Directories", dl], ["Resources", [["Community", "community.html"], ["Blog", "blog.html"], ["Solutions", "solutions.html"], ["Terms", "legal.html#terms"], ["Privacy", "legal.html#privacy"]]]];
-  const footCols = (dl) => (window.CMS && CMS.footer ? CMS.footer : FOOT0(dl));
+  const FOOT0 = (dl) => [["Company", [["About", "about.html"], ["Team", "about.html#team-section"], ["FAQ", "faq.html"], ["Add your startup", "add-startup.html"], ["Contact", "contact.html"]]], ["Directories", dl], ["Resources", [["Community", "community.html"], ["Solutions", "solutions.html"], ["Terms", "legal.html#terms"], ["Privacy", "legal.html#privacy"]]]];
+  const footCols = (dl) => (window.CMS && CMS.footer ? CMS.footer : FOOT0(dl)).map(([t, l]) => [t, l.filter((x) => blogOn() || !isBlog(x[1]))]).filter(([t, l]) => l.length);
   const baseTitle = document.title && !/^\s*$/.test(document.title) ? document.title : "";
   const onScroll = () => { const h = $(".site-header"); if (h) h.classList.toggle("scrolled", window.scrollY > 8); };
   function mount() {   /* builds (or rebuilds, when the sheet changes) the header and footer */
@@ -152,11 +155,15 @@
     burger.addEventListener("click", () => { const open = navEl.classList.toggle("open"); burger.setAttribute("aria-expanded", open); document.body.classList.toggle("lock", open); });
     document.querySelectorAll(".has-mega > button").forEach((b) => b.addEventListener("click", (e) => { const p = b.parentElement; const o = p.classList.toggle("open"); b.setAttribute("aria-expanded", o); e.stopPropagation(); }));
     onScroll();
+    document.querySelectorAll("[data-blog-section]").forEach((e) => (e.hidden = !blogOn()));
+    if (page === "blog.html" && !blogOn()) location.replace("index.html");
   }
   document.addEventListener("click", () => document.querySelectorAll(".has-mega.open").forEach((p) => p.classList.remove("open")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".has-mega.open").forEach((p) => p.classList.remove("open")); });
   window.addEventListener("scroll", onScroll, { passive: true });
   window.Chrome = { mount }; mount();
+  /* site-wide animations live in their own file so every page gets them without editing each page */
+  if (!document.querySelector("script[data-fx]")) { const f = document.createElement("script"); f.src = "js/fx.js"; f.defer = true; f.dataset.fx = ""; document.head.appendChild(f); }
 
   /* Notice banner when still on sample data */
   if (!Data.isConfigured()) {

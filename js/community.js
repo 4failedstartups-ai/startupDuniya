@@ -134,7 +134,7 @@
     const tabs = TABS.filter((t) => t[0] !== "games" || !NOGAMES());
     app.innerHTML = `<div class="cxw-top"><div class="cxw-hi">${av(me.full_name, 52)}<div><h3>${hi}, ${esc((me.full_name || "").split(" ")[0])}</h3><small>${esc([me.job_title, me.company].filter(Boolean).join(", ") || me.role)}</small></div></div>
       <div class="cxt" role="tablist"><i class="pill"></i>${tabs.map(([k, l, tag]) => `<button role="tab" data-act="view" data-v="${k}" class="${view === k ? "on" : ""}">${l}${tag ? `<em>${tag}</em>` : ""}</button>`).join("")}</div>
-      <button class="btn btn-solid" data-act="compose" style="margin-left:auto">New post</button></div><div id="cxmain"></div>`;
+      <div class="cxw-acts"><button class="btn btn-solid" data-act="compose">New post</button><button class="btn btn-ghost cxout" data-act="out" title="Log out of the community">Log out</button></div></div><div id="cxmain"></div>`;
     slide(); go();
   }
   function slide() { requestAnimationFrame(() => { const t = $(".cxt"); if (!t) return; const b = $(".cxt button.on", t), p = $(".pill", t); if (b && p) { p.style.left = b.offsetLeft + "px"; p.style.width = b.offsetWidth + "px"; } }); }
