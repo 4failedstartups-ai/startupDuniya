@@ -59,6 +59,19 @@
   </section>
 
   <!-- AUDIENCES -->
+  <section class="globe" id="globe" data-cms-show="show.globe" aria-label="Interactive globe of our directories">
+    <div class="wrap globe-in">
+      <div class="globe-copy">
+        <span class="globe-kick">The network</span>
+        <h2 data-cms="home.globe_title">One connected map of India's startup world</h2>
+        <p data-cms="home.globe_sub">Every dot is a node in the ecosystem. Drag the globe, then tap a glowing hub to open that directory.</p>
+        <ul class="globe-legend" id="globe-legend"></ul>
+        <p class="globe-hint">Drag to rotate · hover a hub · click to open</p>
+      </div>
+      <div class="globe-stage"><canvas id="globe-canvas" aria-label="Rotatable 3D globe"></canvas><div class="globe-tip" id="globe-tip" hidden></div></div>
+    </div>
+  </section>
+
   <section data-cms-show="show.audiences">
     <div class="wrap">
       <div class="sec-head"><div><h2 data-cms="home.audience_title">Built for everyone in the ecosystem</h2><p data-cms="home.audience_sub">Pick the role that fits you and jump straight to what helps most.</p></div></div>
@@ -88,7 +101,7 @@
   </section>
 
   <!-- BLOG -->
-  <section class="band" data-cms-show="show.blog">
+  <section class="band" data-cms-show="show.blog" data-blog-section hidden>
     <div class="wrap">
       <div class="sec-head"><div><h2 data-cms="home.blog_title">Latest from the blog</h2><p data-cms="home.blog_sub">Plain-language reading for builders and investors.</p></div><a class="link-arrow" href="blog.html">View all articles <svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h11.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H5z"/></svg></a></div>
       <div class="grid g4" id="blog"></div>
@@ -127,5 +140,6 @@
 <script src="js/layout.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/hero.js" defer></script>
+<script src="js/globe.js" defer></script>
 </body>
 </html>
