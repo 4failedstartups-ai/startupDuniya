@@ -360,8 +360,8 @@ html.js [data-r].in{opacity:1;transform:none}
 .space{position:relative;height:260svh;background:#0b0d1c;color:#fff}
 .space-pin{position:sticky;top:var(--head);height:calc(100svh - var(--head));overflow:hidden;background-color:#0b0d1c;background-image:radial-gradient(ellipse 70% 55% at 50% 100%,rgba(255,107,26,.28),transparent 70%);isolation:isolate}
 /* safety net: a dark veil sits between the 3D scene and the words, so the text stays readable even if the scene is bright */
-.space-pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(11,13,28,.78),rgba(11,13,28,.35) 70%,rgba(11,13,28,.15))}
-.space-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;max-height:100%;filter:brightness(.85)}
+.space-pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 46% 34% at 50% 52%,rgba(11,13,28,.5),rgba(11,13,28,.12) 70%,rgba(11,13,28,0))}
+.space-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;max-height:100%}
 .space-copy{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 var(--m);pointer-events:none}
 .space-copy a{pointer-events:auto}
 .space-logo{height:clamp(52px,8vh,84px);width:auto;margin-bottom:14px}
@@ -427,3 +427,57 @@ form.stack fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .cm-c{border-top:1px solid var(--line);padding:10px 0}.cm-cf{display:flex;gap:8px;margin-top:8px}.cm-cf input{flex:1;border:0;background:var(--soft);padding:10px 12px}
 .cm-links{display:flex;gap:14px;flex-wrap:wrap}.cm-links a{text-decoration:underline}
 @media (max-width:860px){.cm-gate{grid-template-columns:1fr}}
+
+/* ===== Home globe ===== */
+.globe{background:radial-gradient(ellipse at 70% 40%,#0f2a6b 0%,#07123a 55%,#050b26 100%);color:#fff;padding:clamp(56px,8vw,120px) 0;overflow:hidden;position:relative}
+.globe-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center}
+.globe-kick{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#7cc4ff;margin-bottom:12px}
+.globe h2{color:#fff;font-size:clamp(30px,4vw,52px);line-height:1.08;margin-bottom:16px}
+.globe-copy>p{color:#b9cbf0;max-width:46ch}
+.globe-legend{list-style:none;margin:24px 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.globe-legend a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+.globe-legend a i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c);flex:none}
+.globe-legend a b{font-weight:600;font-size:14px;flex:1;min-width:0}
+.globe-legend a .n{font-size:12px;color:#9db6e8}
+.globe-legend a:hover,.globe-legend a.on{background:rgba(255,255,255,.14);border-color:var(--c);transform:translateX(4px)}
+.globe-hint{font-size:13px;color:#7f98cf;margin-top:8px}
+.globe-stage{position:relative;min-width:0}
+#globe-canvas{display:block;width:100%;touch-action:pan-y;cursor:grab}
+#globe-canvas.grab{cursor:grabbing}
+.globe-tip{position:absolute;z-index:3;width:240px;padding:12px 14px;border-radius:12px;background:rgba(6,12,38,.92);border:1px solid var(--c);color:#fff;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.globe-tip[hidden]{display:none}
+.globe-tip b{display:block;color:var(--c);margin-bottom:4px}
+.globe-tip span{display:block;font-size:13px;color:#c9d7f5;line-height:1.4}
+.globe-tip em{display:block;font-style:normal;font-size:12px;color:#8fb0f0;margin-top:6px}
+@media (max-width:860px){.globe-in{grid-template-columns:1fr}.globe-legend{grid-template-columns:1fr 1fr}}
+
+/* ===== Site-wide motion (js/fx.js) ===== */
+.fx-bar{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--coral),var(--amber),var(--violet),var(--blue));z-index:9999;pointer-events:none}
+.fx .fx-rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.fx .fx-rv.fx-in{opacity:1;transform:none}
+.fx-tilt{transition:transform .08s linear!important;will-change:transform}
+.fx-mag{transition:transform .12s ease-out!important}
+.fx-host{position:relative;overflow:hidden}
+.fx-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:fxrip .65s ease-out forwards;pointer-events:none}
+@keyframes fxrip{to{transform:scale(1);opacity:0}}
+.fx-sp{position:fixed;z-index:9998;pointer-events:none;font-style:normal;font-size:16px;animation:fxsp .8s ease-out forwards;transform:translate(-50%,-50%)}
+@keyframes fxsp{to{opacity:0;transform:translate(-50%,calc(-50% + 26px)) scale(.3) rotate(120deg)}}
+.fx-rain{position:fixed;top:-40px;z-index:9998;pointer-events:none;animation:fxrain 2.4s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes fxrain{to{transform:translateY(112vh) rotate(360deg)}}
+.fx-up{position:fixed;right:18px;bottom:18px;z-index:900;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 22px rgba(20,23,46,.3);opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .3s,transform .3s}
+.fx-up.show{opacity:1;transform:none;pointer-events:auto}
+.fx-up:hover{transform:translateY(-3px) rotate(-12deg)}
+.fx-up.go{animation:fxgo .9s ease-in forwards}
+@keyframes fxgo{to{transform:translateY(-110vh);opacity:0}}
+body:has(.cxw) .fx-up{display:none}
+/* gentle always-on micro motion */
+.btn{transition:transform .18s,background .2s,color .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn-solid:hover,.btn-color:hover{box-shadow:0 8px 22px rgba(20,23,46,.22)}
+a.chip,.chip{transition:transform .18s,background .2s}
+.chip:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.logo img,.logo svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover img,.logo:hover svg{transform:rotate(-10deg) scale(1.1)}
+.nav-link,footer a{transition:color .2s,transform .2s}
+footer a:hover{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.fx .fx-rv{opacity:1;transform:none;transition:none}.fx-bar,.fx-up{display:none}}
